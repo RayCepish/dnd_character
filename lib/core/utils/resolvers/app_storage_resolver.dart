@@ -2,46 +2,6 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 
-// class AppStorageResolver {
-//   AppStorageResolver._();
-//   static final AppStorageResolver instance = AppStorageResolver._();
-
-//   SharedPreferences? _preferences;
-
-//   Future<void> init() async {
-//     _preferences ??= await SharedPreferences.getInstance();
-//     debugPrint('🧩 SharedPreferences initialized');
-//   }
-
-//   Future<void> setValue(String key, dynamic value) async {
-//     final preferences = _preferences ??= await SharedPreferences.getInstance();
-//     await preferences.setString(key, value);
-
-//     debugPrint('💾 Saved [$key]: $value');
-//   }
-
-//   Future<T?> getValue<T>(String key) async {
-//     final preferences = _preferences;
-//     if (preferences == null) {
-//       debugPrint('⚠️ SharedPreferences not initialized!');
-//       return null;
-//     }
-
-//     final value = preferences.get(key);
-//     if (value is T) {
-//       debugPrint('📖 Read [$key]: $value');
-//       return value;
-//     }
-//     return null;
-//   }
-
-//   Future<void> clearAll() async {
-//     final preferences = _preferences ??= await SharedPreferences.getInstance();
-//     await preferences.clear();
-//     debugPrint('🔥 Cleared all SharedPreferences data');
-//   }
-// }
-
 class AppStorageResolver {
   AppStorageResolver._();
   static final AppStorageResolver instance = AppStorageResolver._();

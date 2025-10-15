@@ -8,16 +8,16 @@ part of 'character_model.dart';
 
 _CharacterModel _$CharacterModelFromJson(Map<String, dynamic> json) =>
     _CharacterModel(
-      name: json['character_name'] as String,
-      level: (json['char_level'] as num).toInt(),
+      name: json['name'] as String,
+      level: (json['level'] as num).toInt(),
+      charClass: json['char_class'] as String,
       race: json['race'] as String,
-      characterClass: json['class'] as String,
     );
 
 Map<String, dynamic> _$CharacterModelToJson(_CharacterModel instance) =>
     <String, dynamic>{
-      'character_name': instance.name,
-      'char_level': instance.level,
+      'name': instance.name,
+      'level': instance.level,
+      'char_class': instance.charClass,
       'race': instance.race,
-      'class': instance.characterClass,
     };

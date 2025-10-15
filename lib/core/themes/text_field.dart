@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 class TTextFormFieldTheme {
   TTextFormFieldTheme._();
 
-  /// Тема для світлого режиму
   static InputDecorationTheme druidInputDecorationTheme = InputDecorationTheme(
     filled: true,
     fillColor: Colors.grey.shade100,
@@ -13,7 +12,6 @@ class TTextFormFieldTheme {
       vertical: 12.0,
     ),
 
-    // --- Підписи ---
     hintStyle: const TextStyle(fontSize: 16, color: TColors.battleShipGray),
     labelStyle: const TextStyle(fontSize: 16, color: TColors.black),
     floatingLabelStyle: TextStyle(
@@ -21,11 +19,9 @@ class TTextFormFieldTheme {
       color: Colors.blueGrey.shade700,
     ),
 
-    // --- Іконки ---
     prefixIconColor: TColors.battleShipGray,
     suffixIconColor: TColors.battleShipGray,
 
-    // --- Границі ---
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
       borderSide: BorderSide.none,
