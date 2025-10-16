@@ -13,13 +13,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthService authService;
 
   AuthBloc({required this.authService}) : super(const AuthState()) {
-    on<SignInRequested>(_onSignInRequested);
-    on<SignUpRequested>(_onSignUpRequested);
-    on<SignOutRequested>(_onSignOutRequested);
+    on<SignInRequestedEvent>(_onSignInRequested);
+    on<SignUpRequestedEvent>(_onSignUpRequested);
+    on<SignOutRequestedEvent>(_onSignOutRequested);
   }
 
   Future<void> _onSignInRequested(
-    SignInRequested event,
+    SignInRequestedEvent event,
     Emitter<AuthState> emit,
   ) async {
     await customTryCatch(showLoader: true, () async {
@@ -48,7 +48,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onSignUpRequested(
-    SignUpRequested event,
+    SignUpRequestedEvent event,
     Emitter<AuthState> emit,
   ) async {
     await customTryCatch(showLoader: true, () async {
@@ -75,7 +75,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onSignOutRequested(
-    SignOutRequested event,
+    SignOutRequestedEvent event,
     Emitter<AuthState> emit,
   ) async {
     await customTryCatch(() async {

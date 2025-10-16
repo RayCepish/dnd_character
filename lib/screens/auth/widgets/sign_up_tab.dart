@@ -12,17 +12,33 @@ class SignUpTab extends StatefulWidget {
 }
 
 class _SignUpTabState extends State<SignUpTab> {
-  final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
-  final _confirm = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmPasswordController;
+
+  @override
+  void initState() {
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   void _handleSubmit() {
-    if (_formKey.currentState?.validate() ?? false) {
+    if (formKey.currentState?.validate() ?? false) {
       widget.onSubmit(
-        _email.text.trim(),
-        _password.text.trim(),
-        _confirm.text.trim(),
+        emailController.text.trim(),
+        passwordController.text.trim(),
+        confirmPasswordController.text.trim(),
       );
     }
   }
@@ -30,29 +46,30 @@ class _SignUpTabState extends State<SignUpTab> {
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _formKey,
+      key: formKey,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextFormField(
-            controller: _email,
+            controller: emailController,
             decoration: const InputDecoration(labelText: 'Email'),
             keyboardType: TextInputType.emailAddress,
             validator: (v) => FormValidators.email(v),
           ),
           const SizedBox(height: 20),
           TextFormField(
-            controller: _password,
+            controller: passwordController,
             obscureText: true,
             decoration: const InputDecoration(labelText: 'Password'),
             validator: (v) => FormValidators.password(v),
           ),
           const SizedBox(height: 20),
           TextFormField(
-            controller: _confirm,
+            controller: confirmPasswordController,
             obscureText: true,
             decoration: const InputDecoration(labelText: 'Confirm Password'),
-            validator: (v) => FormValidators.confirmPassword(v, _password.text),
+            validator: (v) =>
+                FormValidators.confirmPassword(v, passwordController.text),
           ),
           const SizedBox(height: 20),
 

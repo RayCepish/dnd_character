@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class TTextTheme {
   TTextTheme._();
-  static TextTheme lightTextTheme = TextTheme(
+  static TextTheme textTheme = TextTheme(
     headlineLarge: const TextStyle().copyWith(
       fontSize: 32.0,
       fontWeight: FontWeight.bold,

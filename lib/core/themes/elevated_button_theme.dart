@@ -11,10 +11,10 @@ class TElevatedButtonTheme {
       backgroundColor: TColors.persianGreen,
 
       side: BorderSide(color: TColors.jet.withOpacity(0.5)),
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       textStyle: const TextStyle(
         fontSize: 16,
-        color: TColors.jet,
+        color: TColors.white,
         fontWeight: FontWeight.w600,
       ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),

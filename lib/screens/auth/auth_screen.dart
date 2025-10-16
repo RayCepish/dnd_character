@@ -1,5 +1,5 @@
 import 'package:dnd_character/core/widgets/main_layout.dart';
-import 'package:dnd_character/screens/auth/auth_bloc/auth_bloc.dart';
+import 'package:dnd_character/screens/auth/bloc/auth_bloc.dart';
 import 'package:dnd_character/screens/auth/widgets/sign_in_tab.dart';
 import 'package:dnd_character/screens/auth/widgets/sign_up_tab.dart';
 import 'package:dnd_character/services/setup_dependencies.dart';
@@ -68,7 +68,7 @@ class _AuthScreenState extends State<AuthScreen>
                           isLoading: state.isLoading,
                           onSubmit: (email, password) {
                             context.read<AuthBloc>().add(
-                              SignInRequested(email, password),
+                              SignInRequestedEvent(email, password),
                             );
                           },
                         ),
@@ -85,7 +85,7 @@ class _AuthScreenState extends State<AuthScreen>
                             }
 
                             context.read<AuthBloc>().add(
-                              SignUpRequested(email, password),
+                              SignUpRequestedEvent(email, password),
                             );
                           },
                         ),

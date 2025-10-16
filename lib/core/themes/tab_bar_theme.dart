@@ -6,8 +6,8 @@ class TTabBarThemeData {
   TTabBarThemeData._();
 
   static final druidTabBarThemeData = TabBarThemeData(
-    labelStyle: TTextTheme.lightTextTheme.headlineMedium,
-    unselectedLabelStyle: TTextTheme.lightTextTheme.titleMedium,
+    labelStyle: TTextTheme.textTheme.headlineMedium,
+    unselectedLabelStyle: TTextTheme.textTheme.titleMedium,
     labelColor: TColors.persianGreen,
     unselectedLabelColor: TColors.jet,
     indicatorColor: TColors.tiffanyBlue,

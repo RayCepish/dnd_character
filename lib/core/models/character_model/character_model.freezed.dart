@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CharacterModel {
 
-@JsonKey(name: 'name') String get name;@JsonKey(name: 'level') int get level;@JsonKey(name: 'char_class') String get charClass;@JsonKey(name: 'race') String get race;
+ String get id;@JsonKey(name: 'user_id') String get userId; String get name; int get level;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of CharacterModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CharacterModelCopyWith<CharacterModel> get copyWith => _$CharacterModelCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CharacterModel&&(identical(other.name, name) || other.name == name)&&(identical(other.level, level) || other.level == level)&&(identical(other.charClass, charClass) || other.charClass == charClass)&&(identical(other.race, race) || other.race == race));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CharacterModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&(identical(other.level, level) || other.level == level)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,level,charClass,race);
+int get hashCode => Object.hash(runtimeType,id,userId,name,level,createdAt);
 
 @override
 String toString() {
-  return 'CharacterModel(name: $name, level: $level, charClass: $charClass, race: $race)';
+  return 'CharacterModel(id: $id, userId: $userId, name: $name, level: $level, createdAt: $createdAt)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CharacterModelCopyWith<$Res>  {
   factory $CharacterModelCopyWith(CharacterModel value, $Res Function(CharacterModel) _then) = _$CharacterModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'name') String name,@JsonKey(name: 'level') int level,@JsonKey(name: 'char_class') String charClass,@JsonKey(name: 'race') String race
+ String id,@JsonKey(name: 'user_id') String userId, String name, int level,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -65,13 +65,14 @@ class _$CharacterModelCopyWithImpl<$Res>
 
 /// Create a copy of CharacterModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? level = null,Object? charClass = null,Object? race = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? name = null,Object? level = null,Object? createdAt = null,}) {
   return _then(_self.copyWith(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,charClass: null == charClass ? _self.charClass : charClass // ignore: cast_nullable_to_non_nullable
-as String,race: null == race ? _self.race : race // ignore: cast_nullable_to_non_nullable
-as String,
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 
@@ -153,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'level')  int level, @JsonKey(name: 'char_class')  String charClass, @JsonKey(name: 'race')  String race)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String name,  int level, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CharacterModel() when $default != null:
-return $default(_that.name,_that.level,_that.charClass,_that.race);case _:
+return $default(_that.id,_that.userId,_that.name,_that.level,_that.createdAt);case _:
   return orElse();
 
 }
@@ -174,10 +175,10 @@ return $default(_that.name,_that.level,_that.charClass,_that.race);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'level')  int level, @JsonKey(name: 'char_class')  String charClass, @JsonKey(name: 'race')  String race)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String name,  int level, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _CharacterModel():
-return $default(_that.name,_that.level,_that.charClass,_that.race);}
+return $default(_that.id,_that.userId,_that.name,_that.level,_that.createdAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -191,10 +192,10 @@ return $default(_that.name,_that.level,_that.charClass,_that.race);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'name')  String name, @JsonKey(name: 'level')  int level, @JsonKey(name: 'char_class')  String charClass, @JsonKey(name: 'race')  String race)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId,  String name,  int level, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _CharacterModel() when $default != null:
-return $default(_that.name,_that.level,_that.charClass,_that.race);case _:
+return $default(_that.id,_that.userId,_that.name,_that.level,_that.createdAt);case _:
   return null;
 
 }
@@ -206,13 +207,14 @@ return $default(_that.name,_that.level,_that.charClass,_that.race);case _:
 @JsonSerializable()
 
 class _CharacterModel implements CharacterModel {
-  const _CharacterModel({@JsonKey(name: 'name') required this.name, @JsonKey(name: 'level') required this.level, @JsonKey(name: 'char_class') required this.charClass, @JsonKey(name: 'race') required this.race});
+  const _CharacterModel({required this.id, @JsonKey(name: 'user_id') required this.userId, required this.name, required this.level, @JsonKey(name: 'created_at') required this.createdAt});
   factory _CharacterModel.fromJson(Map<String, dynamic> json) => _$CharacterModelFromJson(json);
 
-@override@JsonKey(name: 'name') final  String name;
-@override@JsonKey(name: 'level') final  int level;
-@override@JsonKey(name: 'char_class') final  String charClass;
-@override@JsonKey(name: 'race') final  String race;
+@override final  String id;
+@override@JsonKey(name: 'user_id') final  String userId;
+@override final  String name;
+@override final  int level;
+@override@JsonKey(name: 'created_at') final  DateTime createdAt;
 
 /// Create a copy of CharacterModel
 /// with the given fields replaced by the non-null parameter values.
@@ -227,16 +229,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CharacterModel&&(identical(other.name, name) || other.name == name)&&(identical(other.level, level) || other.level == level)&&(identical(other.charClass, charClass) || other.charClass == charClass)&&(identical(other.race, race) || other.race == race));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CharacterModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.name, name) || other.name == name)&&(identical(other.level, level) || other.level == level)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,level,charClass,race);
+int get hashCode => Object.hash(runtimeType,id,userId,name,level,createdAt);
 
 @override
 String toString() {
-  return 'CharacterModel(name: $name, level: $level, charClass: $charClass, race: $race)';
+  return 'CharacterModel(id: $id, userId: $userId, name: $name, level: $level, createdAt: $createdAt)';
 }
 
 
@@ -247,7 +249,7 @@ abstract mixin class _$CharacterModelCopyWith<$Res> implements $CharacterModelCo
   factory _$CharacterModelCopyWith(_CharacterModel value, $Res Function(_CharacterModel) _then) = __$CharacterModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'name') String name,@JsonKey(name: 'level') int level,@JsonKey(name: 'char_class') String charClass,@JsonKey(name: 'race') String race
+ String id,@JsonKey(name: 'user_id') String userId, String name, int level,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -264,13 +266,14 @@ class __$CharacterModelCopyWithImpl<$Res>
 
 /// Create a copy of CharacterModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? level = null,Object? charClass = null,Object? race = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? name = null,Object? level = null,Object? createdAt = null,}) {
   return _then(_CharacterModel(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,charClass: null == charClass ? _self.charClass : charClass // ignore: cast_nullable_to_non_nullable
-as String,race: null == race ? _self.race : race // ignore: cast_nullable_to_non_nullable
-as String,
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
   ));
 }
 

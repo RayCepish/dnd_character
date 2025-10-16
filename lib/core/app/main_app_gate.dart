@@ -1,5 +1,6 @@
 import 'package:dnd_character/screens/auth/auth_screen.dart';
 import 'package:dnd_character/screens/create_character/create_character_screen.dart';
+import 'package:dnd_character/screens/main_menu/main_menu_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -13,7 +14,7 @@ class MainAppGate extends StatelessWidget {
       builder: (context, snapshot) {
         final session = snapshot.hasData ? snapshot.data!.session : null;
         if (session != null) {
-          return CreateCharacterScreen();
+          return MainMenuScreen();
         } else {
           return AuthScreen();
         }

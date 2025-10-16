@@ -14,7 +14,7 @@ class TAppTheme {
     fontFamily: 'Poppins',
     brightness: Brightness.light,
     primaryColor: TColors.tiffanyBlue,
-    textTheme: TTextTheme.lightTextTheme,
+    textTheme: TTextTheme.textTheme,
     snackBarTheme: TSnackBarTheme.druidSnackBarTheme,
     scaffoldBackgroundColor: TColors.celeste,
     shadowColor: TColors.battleShipGray,

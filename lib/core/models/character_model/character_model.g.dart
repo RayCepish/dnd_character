@@ -8,16 +8,18 @@ part of 'character_model.dart';
 
 _CharacterModel _$CharacterModelFromJson(Map<String, dynamic> json) =>
     _CharacterModel(
+      id: json['id'] as String,
+      userId: json['user_id'] as String,
       name: json['name'] as String,
       level: (json['level'] as num).toInt(),
-      charClass: json['char_class'] as String,
-      race: json['race'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
     );
 
 Map<String, dynamic> _$CharacterModelToJson(_CharacterModel instance) =>
     <String, dynamic>{
+      'id': instance.id,
+      'user_id': instance.userId,
       'name': instance.name,
       'level': instance.level,
-      'char_class': instance.charClass,
-      'race': instance.race,
+      'created_at': instance.createdAt.toIso8601String(),
     };

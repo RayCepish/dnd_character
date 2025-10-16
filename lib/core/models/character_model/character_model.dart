@@ -6,11 +6,11 @@ part 'character_model.g.dart';
 @freezed
 sealed class CharacterModel with _$CharacterModel {
   const factory CharacterModel({
-    @JsonKey(name: 'name') required String name,
-    @JsonKey(name: 'level') required int level,
-
-    @JsonKey(name: 'char_class') required String charClass,
-    @JsonKey(name: 'race') required String race,
+    required String id,
+    @JsonKey(name: 'user_id') required String userId,
+    required String name,
+    required int level,
+    @JsonKey(name: 'created_at') required DateTime createdAt,
   }) = _CharacterModel;
 
   factory CharacterModel.fromJson(Map<String, dynamic> json) =>

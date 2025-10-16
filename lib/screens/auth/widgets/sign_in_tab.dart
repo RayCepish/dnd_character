@@ -12,32 +12,49 @@ class SignInTab extends StatefulWidget {
 }
 
 class _SignInTabState extends State<SignInTab> {
-  final _formKey = GlobalKey<FormState>();
-  final _email = TextEditingController();
-  final _password = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+
+  @override
+  void initState() {
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   void _handleSubmit() {
-    if (_formKey.currentState?.validate() ?? false) {
-      widget.onSubmit(_email.text.trim(), _password.text.trim());
+    if (formKey.currentState?.validate() ?? false) {
+      widget.onSubmit(
+        emailController.text.trim(),
+        passwordController.text.trim(),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _formKey,
+      key: formKey,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextFormField(
-            controller: _email,
+            controller: emailController,
             decoration: const InputDecoration(labelText: 'Email'),
             keyboardType: TextInputType.emailAddress,
             validator: (v) => FormValidators.email(v),
           ),
           const SizedBox(height: 20),
           TextFormField(
-            controller: _password,
+            controller: passwordController,
             obscureText: true,
             decoration: const InputDecoration(labelText: 'Password'),
             validator: (v) => FormValidators.password(v),
